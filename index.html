@@ -1378,6 +1378,224 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 /* Number anim */
 .num-anim { display: inline-block; }
+
+/* ===========================
+   REVERSE BILL CALCULATOR
+   (scoped styles — does not alter existing rules)
+=========================== */
+.reverse-section .section-desc {
+  color: var(--text-secondary);
+  font-size: 14px;
+  max-width: 560px;
+  margin: 10px auto 0;
+  line-height: 1.6;
+}
+
+.reverse-select {
+  width: 100%;
+  background: rgba(0, 20, 40, 0.6);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300d4ff' stroke-width='2.5'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 16px;
+}
+
+.reverse-select:hover { border-color: var(--border-hover); }
+
+.reverse-select:focus,
+.reverse-select:focus-visible {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px var(--cyan-dim), 0 0 30px var(--cyan-glow);
+  background-color: rgba(0, 30, 60, 0.8);
+}
+
+.reverse-select option {
+  background: #0a1830;
+  color: var(--text-primary);
+}
+
+.reverse-error {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--red-dim);
+  border: 1px solid rgba(255, 51, 102, 0.4);
+  color: var(--red);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.reverse-btn-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+}
+
+.reverse-reset-btn {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  box-shadow: none;
+  color: var(--text-secondary);
+}
+
+.reverse-reset-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--amber);
+  color: var(--amber);
+  box-shadow: 0 0 24px var(--amber-glow);
+}
+
+.reverse-results {
+  max-width: 700px;
+  margin: 32px auto 0;
+}
+
+.reverse-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px;
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.reverse-spinner {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2.5px solid var(--cyan-dim);
+  border-top-color: var(--cyan);
+  animation: reverse-spin 0.7s linear infinite;
+}
+
+@keyframes reverse-spin {
+  to { transform: rotate(360deg); }
+}
+
+.reverse-result-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  backdrop-filter: blur(24px);
+  box-shadow: var(--shadow-cyan), 0 40px 80px rgba(0,0,0,0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.reverse-result-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--amber), transparent);
+}
+
+.reverse-result-hero {
+  text-align: center;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.reverse-result-hero-label {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.reverse-result-hero-val {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 700;
+  color: var(--cyan);
+  text-shadow: 0 0 30px var(--cyan-glow);
+}
+
+.reverse-unit-suffix {
+  font-size: 0.4em;
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+  vertical-align: middle;
+}
+
+.reverse-breakdown-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.reverse-breakdown-table td {
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.reverse-breakdown-table td:last-child {
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.reverse-breakdown-table tr:last-child td { border-bottom: none; }
+
+.reverse-total-row td {
+  color: var(--cyan) !important;
+  font-size: 15px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  border-top: 1px solid var(--border-hover);
+  border-bottom: 1px solid var(--border-hover) !important;
+}
+
+/* Accessibility: visible focus states across the new section */
+.reverse-section input:focus-visible,
+.reverse-section select:focus-visible,
+.reverse-section button:focus-visible,
+.reverse-section label.tariff-opt:focus-within {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: more) {
+  .reverse-select,
+  .reverse-result-card,
+  .reverse-error {
+    border-width: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reverse-spinner { animation-duration: 1.4s; }
+}
+
+@media (max-width: 768px) {
+  .reverse-btn-row { grid-template-columns: 1fr; }
+  .reverse-result-card { padding: 24px 18px; }
+}
+
+@media (max-width: 480px) {
+  .reverse-breakdown-table { font-size: 12.5px; }
+}
 </style>
 </head>
 
@@ -1748,6 +1966,114 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
     </div><!-- /tables-grid-live -->
 
+  </div>
+</section>
+
+<!-- =====================
+     REVERSE BILL CALCULATOR
+     Amount (₹) → Estimated Units
+     Reuses calculateOldBill() / calculateNewBill() — see script section 5.
+===================== -->
+<section class="calc-section reverse-section" id="reverseSection">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// REVERSE LOOKUP · 2026-TVK</div>
+      <h2 class="section-title">Reverse Bill Calculator</h2>
+      <p class="section-desc">Already have your bill amount? Enter it below to estimate how many units you consumed.</p>
+    </div>
+
+    <div class="calc-card" id="reverseCalcCard">
+      <!-- Bill amount input -->
+      <div class="input-group">
+        <div class="input-label">
+          <label for="reverseBillInput">Bill Amount</label>
+          <span class="input-unit">₹ · RUPEES</span>
+        </div>
+        <div class="unit-input-wrap">
+          <input type="number" id="reverseBillInput" class="unit-input"
+            placeholder="0.00" min="0" step="0.01" inputmode="decimal"
+            aria-describedby="reverseBillError"
+            onkeydown="handleReverseEnter(event)">
+        </div>
+        <div id="reverseBillError" class="reverse-error" role="alert" aria-live="polite" style="display:none;"></div>
+      </div>
+
+      <!-- Tariff selection (dropdown) -->
+      <div style="margin-bottom:24px">
+        <div class="input-label" style="margin-bottom:14px">
+          <label for="reverseTariffSelect">Select Tariff</label>
+        </div>
+        <select id="reverseTariffSelect" class="reverse-select">
+          <option value="new" selected>New Tariff (Latest)</option>
+          <option value="old">Old Tariff (Previous)</option>
+        </select>
+      </div>
+
+      <!-- Consumer category — reuses the same component/pattern as the forward calculator -->
+      <div style="margin-bottom:24px">
+        <div class="input-label" style="margin-bottom:14px">
+          <span id="reverseCategoryLabel">Consumer Category</span>
+        </div>
+        <div class="tariff-type-select" role="radiogroup" aria-labelledby="reverseCategoryLabel">
+          <label class="tariff-opt">
+            <input type="radio" name="reverseCategory" value="domestic" checked>
+            <div class="tariff-opt-dot"></div>
+            🏠 Domestic (LT1A)
+          </label>
+          <label class="tariff-opt">
+            <input type="radio" name="reverseCategory" value="hut">
+            <div class="tariff-opt-dot"></div>
+            🛖 Hut (LT1B)
+          </label>
+        </div>
+      </div>
+
+      <div class="reverse-btn-row">
+        <button class="calc-btn" id="reverseCalcBtn" type="button">
+          <div class="calc-btn-inner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            ESTIMATE UNITS
+          </div>
+        </button>
+        <button class="calc-btn reverse-reset-btn" id="reverseResetBtn" type="button">
+          <div class="calc-btn-inner">RESET</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="reverse-results" id="reverseResultsWrap">
+      <div class="reverse-loading" id="reverseLoading" style="display:none;" aria-live="polite">
+        <div class="reverse-spinner" aria-hidden="true"></div>
+        <span>Calculating…</span>
+      </div>
+
+      <div class="reverse-result-card" id="reverseResultCard" style="display:none;" aria-live="polite">
+        <div class="reverse-result-hero">
+          <div class="reverse-result-hero-label">Estimated Units Consumed</div>
+          <div class="reverse-result-hero-val">
+            <span id="reverseUnitsOut" class="num-anim">0</span> <span class="reverse-unit-suffix">units</span>
+          </div>
+        </div>
+
+        <table class="reverse-breakdown-table" id="reverseBreakdownTable">
+          <tbody>
+            <tr><td>Selected Tariff</td><td id="rTariffName">—</td></tr>
+            <tr><td>Consumer Category</td><td id="rCategory">—</td></tr>
+            <tr><td>Energy Charges</td><td id="rEnergy">₹0.00</td></tr>
+            <tr><td>Fixed Charges</td><td id="rFixed">₹0.00</td></tr>
+            <tr id="rSubsidyRow" style="display:none;"><td>Government Subsidy</td><td id="rSubsidy">₹0.00</td></tr>
+            <tr id="rAdditionalRow" style="display:none;"><td>Additional Charges</td><td id="rAdditional">₹0.00</td></tr>
+            <tr id="rDutyRow" style="display:none;"><td>Electricity Duty</td><td id="rDuty">₹0.00</td></tr>
+            <tr class="reverse-total-row"><td>Total Bill (Calculated)</td><td id="rTotal">₹0.00</td></tr>
+            <tr><td>Entered Bill Amount</td><td id="rEntered">₹0.00</td></tr>
+            <tr><td>Difference</td><td id="rDiff">₹0.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2443,6 +2769,228 @@ function handleCalculation() {
 function calculate() { handleCalculation(); }
 
 /* =============================================
+   10b. REVERSE BILL CALCULATOR (Amount -> Units)
+   -----------------------------------------------
+   Reuses the exact billing engine (calculateOldBill /
+   calculateNewBill / computeEnergy) already defined in
+   section 5. No duplicated tariff formulas, no separate
+   hardcoded slabs — this module only *searches* the
+   existing engine's output space for a matching amount.
+   =============================================*/
+
+/**
+ * Returns the correct forward-billing function for a given
+ * tariff type, so we never duplicate tariff logic here.
+ */
+function getReverseCalcFn(tariffType) {
+  return tariffType === 'old' ? calculateOldBill : calculateNewBill;
+}
+
+/**
+ * Deterministic lower-bound binary search over the INTEGER unit domain
+ * (0..maxUnits), since consumption is always reported in whole units —
+ * exactly what the forward calculator's getUnits() expects too.
+ *
+ * The billing engine is a non-decreasing (monotonic) function of units —
+ * flat at ₹0 across the free-units slab, then strictly increasing once a
+ * paid slab is entered. Searching directly over integers (rather than
+ * continuous units + a later rounding step) avoids two problems:
+ *   1. Non-determinism: a naive search that stops at |bill-target|<tolerance
+ *      can land anywhere inside a flat ₹0 zone and return an arbitrary,
+ *      non-reproducible unit count for a ₹0 bill.
+ *   2. Boundary rounding: rounding a continuous result to the nearest whole
+ *      unit can round back down across a slab boundary, silently returning
+ *      an integer whose bill no longer meets the target.
+ *
+ * This finds the SMALLEST integer unit count whose bill is >= targetBill —
+ * a single, reproducible answer for every input, including targetBill = 0.
+ */
+function reverseBinarySearchUnits(targetBill, calcFn, maxUnits) {
+  if (targetBill <= 0) { return 0; }
+
+  var lo = 0, hi = maxUnits; // integers; O(log maxUnits) iterations
+  while (lo < hi) {
+    var mid = Math.floor((lo + hi) / 2);
+    var billAtMid = calcFn(mid).total;
+
+    if (billAtMid < targetBill) {
+      lo = mid + 1;
+    } else {
+      hi = mid;
+    }
+  }
+
+  return lo;
+}
+
+function showReverseError(msg) {
+  var errorEl = document.getElementById('reverseBillError');
+  if (!errorEl) { return; }
+  errorEl.textContent = msg;
+  errorEl.style.display = 'block';
+  var resultCard = document.getElementById('reverseResultCard');
+  if (resultCard) { resultCard.style.display = 'none'; }
+  var loadingEl = document.getElementById('reverseLoading');
+  if (loadingEl) { loadingEl.style.display = 'none'; }
+}
+
+function clearReverseError() {
+  var errorEl = document.getElementById('reverseBillError');
+  if (errorEl) { errorEl.style.display = 'none'; errorEl.textContent = ''; }
+}
+
+function handleReverseEnter(e) {
+  if (e.key === 'Enter') { handleReverseCalculation(); }
+}
+
+function handleReverseCalculation() {
+  try {
+    clearReverseError();
+
+    var billInputEl = document.getElementById('reverseBillInput');
+    var raw = (billInputEl.value || '').trim();
+
+    /* ---- Validation ---- */
+    if (raw === '') {
+      showReverseError('Please enter your bill amount to estimate units.');
+      billInputEl.focus();
+      return;
+    }
+    var billAmount = parseFloat(raw);
+    if (isNaN(billAmount) || !isFinite(billAmount)) {
+      showReverseError('That doesn\'t look like a valid amount. Please enter numbers only.');
+      billInputEl.focus();
+      return;
+    }
+    if (billAmount < 0) {
+      showReverseError('Bill amount cannot be negative.');
+      billInputEl.focus();
+      return;
+    }
+
+    var tariffType = document.getElementById('reverseTariffSelect').value;
+    var calcFn = getReverseCalcFn(tariffType);
+    var maxUnits = 10000; // suggested search range
+
+    var maxBillInRange = calcFn(maxUnits).total;
+    if (billAmount > maxBillInRange) {
+      showReverseError('This amount is beyond our ' + maxUnits + '-unit estimation range. Please double-check your bill amount.');
+      return;
+    }
+
+    /* ---- Brief loading animation, then run the (near-instant) search ---- */
+    var loadingEl = document.getElementById('reverseLoading');
+    var resultCard = document.getElementById('reverseResultCard');
+    if (resultCard) { resultCard.style.display = 'none'; }
+    if (loadingEl) { loadingEl.style.display = 'flex'; }
+
+    setTimeout(function() {
+      // Already an integer (whole units) — matches the forward calculator's unit domain.
+      var estimatedUnits = reverseBinarySearchUnits(billAmount, calcFn, maxUnits);
+      var finalResult = calcFn(estimatedUnits);
+
+      if (loadingEl) { loadingEl.style.display = 'none'; }
+      revealReverseResults(billAmount, tariffType, estimatedUnits, finalResult);
+    }, 300);
+  } catch (e) {
+    console.error('Reverse Calculation Error:', e);
+    showReverseError('Something went wrong while estimating units. Please try again.');
+  }
+}
+
+function revealReverseResults(billAmount, tariffType, units, result) {
+  var categoryEl = document.querySelector('input[name="reverseCategory"]:checked');
+  var categoryVal = categoryEl ? categoryEl.value : 'domestic';
+
+  document.getElementById('rTariffName').textContent = tariffType === 'old' ? 'Old Tariff (Previous)' : 'New Tariff (Latest)';
+  document.getElementById('rCategory').textContent = categoryVal === 'hut' ? 'Hut (LT1B)' : 'Domestic (LT1A)';
+  document.getElementById('rEnergy').textContent = '₹' + fmt(result.energyCharge);
+  document.getElementById('rFixed').textContent = '₹' + fmt(result.fixedCharge);
+  document.getElementById('rTotal').textContent = '₹' + fmt(result.total);
+  document.getElementById('rEntered').textContent = '₹' + fmt(billAmount);
+
+  // Subsidy / Additional Charges / Electricity Duty are not part of the
+  // current billing engine (energy-charge-only model), so those rows stay
+  // hidden rather than showing hardcoded/fabricated values.
+
+  var diff = result.total - billAmount;
+  var diffEl = document.getElementById('rDiff');
+  diffEl.textContent = (diff >= 0 ? '+₹' : '-₹') + fmt(Math.abs(diff));
+  diffEl.style.color = Math.abs(diff) < 0.01 ? 'var(--green)' : (diff > 0 ? 'var(--red)' : 'var(--amber)');
+
+  var resultCard = document.getElementById('reverseResultCard');
+  resultCard.style.display = 'block';
+
+  // Animated count-up for estimated units
+  var unitsEl = document.getElementById('reverseUnitsOut');
+  unitsEl.textContent = '0';
+  animateCounterEl(unitsEl, units, false);
+
+  try {
+    if (typeof gsap !== 'undefined') {
+      gsap.fromTo(resultCard,
+        { y: 30, opacity: 0, scale: 0.97 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.4)' });
+    }
+  } catch (e) {}
+
+  setTimeout(function() {
+    resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 150);
+}
+
+function resetReverseCalculator() {
+  var billInputEl = document.getElementById('reverseBillInput');
+  var tariffSelectEl = document.getElementById('reverseTariffSelect');
+  var domesticRadio = document.querySelector('input[name="reverseCategory"][value="domestic"]');
+  var resultCard = document.getElementById('reverseResultCard');
+  var loadingEl = document.getElementById('reverseLoading');
+
+  if (billInputEl) { billInputEl.value = ''; }
+  if (tariffSelectEl) { tariffSelectEl.value = 'new'; }
+  if (domesticRadio) { domesticRadio.checked = true; }
+  if (resultCard) { resultCard.style.display = 'none'; }
+  if (loadingEl) { loadingEl.style.display = 'none'; }
+  clearReverseError();
+  if (billInputEl) { billInputEl.focus(); }
+}
+
+function initReverseCalculator() {
+  var calcBtn = document.getElementById('reverseCalcBtn');
+  var resetBtn = document.getElementById('reverseResetBtn');
+  var billInputEl = document.getElementById('reverseBillInput');
+  var tariffSelectEl = document.getElementById('reverseTariffSelect');
+
+  if (calcBtn) { calcBtn.addEventListener('click', handleReverseCalculation); }
+  if (resetBtn) { resetBtn.addEventListener('click', resetReverseCalculator); }
+  if (billInputEl) { billInputEl.addEventListener('keydown', handleReverseEnter); }
+
+  // Smooth transition cue when switching tariffs after a result is already shown
+  if (tariffSelectEl) {
+    tariffSelectEl.addEventListener('change', function() {
+      var resultCard = document.getElementById('reverseResultCard');
+      if (resultCard && resultCard.style.display === 'block') {
+        try {
+          if (typeof gsap !== 'undefined') {
+            gsap.fromTo(resultCard, { opacity: 0.4 }, { opacity: 1, duration: 0.35, ease: 'power2.out' });
+          }
+        } catch (e) {}
+      }
+    });
+  }
+
+  try {
+    if (typeof gsap !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from('#reverseCalcCard', {
+        scrollTrigger: { trigger: '#reverseSection', start: 'top 80%' },
+        y: 60, opacity: 0, duration: 0.8, ease: 'back.out(1.2)'
+      });
+    }
+  } catch (e) { console.warn('Reverse card animation skipped:', e.message); }
+}
+
+/* =============================================
    11. INITIALIZATION
    =============================================*/
 function initTheme() {
@@ -2526,6 +3074,7 @@ function initializeApp() {
   initLightningSystem();
   initCursor();
   initHeroAnimations();
+  initReverseCalculator();
 }
 
 document.addEventListener('DOMContentLoaded', function() { 
